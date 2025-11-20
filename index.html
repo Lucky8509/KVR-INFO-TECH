@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KVR INFOTECH SOLUTIONS</title>
+  <meta name="description" content="KVR Infotech Solutions - Professional web & software services" />
+
+  <!-- Combined CSS - Modern unique styling, image slots, animations -->
+  <style>
+    :root{
+      --bg:#0f1724; /* darkish backdrop */
+      --panel: rgba(255,255,255,0.06);
+      --accent-1: #7c3aed; /* violet */
+      --accent-2: #06b6d4; /* teal */
+      --muted: #9aa6b2;
+      --card-radius: 18px;
+      --maxw: 1100px;
+      --text-light: #aef80f;
+      --text-dark: #202207;
+    }
+
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.08), transparent),
+                  var(--bg);
+      color:var(--text-light);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.45;
+      padding-bottom:4rem;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:1rem}
+
+    /* Header */
+    header.site-header{backdrop-filter: blur(6px);position:sticky;top:12px;z-index:60}
+    .nav-row{display:flex;align-items:center;justify-content:space-between;padding:1rem;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px}
+    .brand{font-weight:800;letter-spacing:0.6px;color:var(--text-light);text-decoration:none}
+    .main-nav a{margin-left:1rem;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+
+    /* Theme toggle */
+    .cta{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border:none;padding:.5rem .8rem;border-radius:12px;color:#051024;font-weight:700}
+
+    /* Hero */
+    .hero{padding:3.5rem 0 1.6rem}
+    .hero-inner{display:grid;grid-template-columns:1fr 420px;gap:2rem;align-items:center}
+
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:22px;padding:2rem;box-shadow:0 10px 40px rgba(2,6,23,0.6);transform:translateY(0);animation:fadeUp .9s ease both}
+    .kicker{display:inline-block;padding:.4rem .65rem;border-radius:999px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:white;font-weight:700;margin-bottom:1rem}
+    .hero-card h1{font-size:2.1rem;margin:.25rem 0 0.6rem}
+    .lead{color:var(--muted);margin-bottom:1rem}
+
+    .hero-visual{position:relative;border-radius:20px;overflow:hidden;height:320px;background:linear-gradient(180deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));display:flex;align-items:center;justify-content:center}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;display:block;opacity:.98}
+
+    .image-slot{display:flex;gap:.6rem;margin-top:1rem}
+    .image-slot .slot{flex:1;border-radius:12px;height:90px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+
+    section{position:relative;padding:2.4rem 0}
+    section.alt{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);clip-path:polygon(0 4%,100% 0,100% 100%,0 100%)}
+
+    .cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:1rem;margin-top:1rem}
+    .card{background:var(--panel);padding:1rem;border-radius:var(--card-radius);backdrop-filter: blur(6px);box-shadow:0 12px 30px rgba(2,6,23,0.5);transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
+    .card:hover{transform:translateY(-10px) rotate(-.3deg);box-shadow:0 22px 50px rgba(2,6,23,0.7)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+    .service{padding:1rem;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;flex-direction:column;gap:.6rem;min-height:120px}
+
+    .product-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;list-style:none;padding:0;margin:1rem 0}
+    .product-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:1rem;border-radius:14px;display:flex;gap:1rem;align-items:center}
+    .product-card .thumb{width:84px;height:64px;border-radius:8px;flex:0 0 84px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:800}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    label{display:block;font-weight:700;margin-top:.5rem;color:var(--muted);font-size:.9rem}
+    input,textarea{width:100%;padding:.75rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .btn{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border:none;padding:.6rem .9rem;border-radius:12px;color:#031028;font-weight:800;margin-top:.6rem}
+    #formMsg{margin-top:.6rem;color:var(--muted)}
+
+    footer.site-footer{margin-top:2.4rem;padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;justify-content:space-between;align-items:center}
+
+    @media (max-width:980px){
+      .hero-inner{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .main-nav{display:none}
+      .hero-visual{height:260px}
+    }
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(18px);transition:all .65s cubic-bezier(.2,.9,.3,1)}
+    .reveal.show{opacity:1;transform:translateY(0)}
+
+    .muted{color:var(--muted);font-size:.95rem}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#">KVR INFOTECH</a>
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div style="display:flex;gap:.6rem;align-items:center">
+        <button class="cta" id="themeToggle">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <span class="kicker">We build</span>
+          <h1>Bold digital products — crafted to scale</h1>
+          <p class="lead">We design and engineer modern web and mobile experiences with a focus on performance, accessibility and delightful UX.</p>
+
+          <div style="display:flex;gap:.6rem;margin-top:1rem">
+            <a class="btn" href="#contact">Work with us</a>
+            <a class="btn" href="#services" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)">Explore services</a>
+          </div>
+
+          <div class="image-slot reveal" data-reveal>
+            <!-- Replace these slots with <img src="..."> elements if you want real images -->
+            <div class="slot">Hero image slot — replace with <code>&lt;img&gt;</code></div>
+            <div class="slot">Client logo slot</div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-reveal>
+          <!-- Hero image (replaced) -->
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&w=1600" alt="Hero visual - image slot">
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section alt">
+      <div class="cards">
+        <div class="card reveal" data-reveal>
+          <h3>About KVR Infotech</h3>
+          <p class="muted">We are a team of engineers, designers and product people who ship results for startups and enterprises.</p>
+        </div>
+        <div class="card reveal" data-reveal>
+          <h3>Vision</h3>
+          <p class="muted">Meaningful technology that accelerates businesses and empowers teams.</p>
+        </div>
+        <div class="card reveal" data-reveal>
+          <h3>Team</h3>
+          <p class="muted">Team photos — replace blocks below with real photos for a human touch.</p>
+          <div style="display:flex;gap:.6rem;margin-top:.6rem">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" style="width:56px;height:56px;border-radius:10px">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" style="width:56px;height:56px;border-radius:10px">
+            <img src="https://randomuser.me/api/portraits/men/41.jpg" style="width:56px;height:56px;border-radius:10px">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <h2 style="margin-bottom:.8rem">Services</h2>
+      <div class="grid">
+        <div class="service reveal" data-reveal>
+          <strong>Web & Frontend</strong>
+          <p class="muted">SPAs, PWAs, performance optimisations, accessibility-first frontends.</p>
+        </div>
+        <div class="service reveal" data-reveal>
+          <strong>Backend & APIs</strong>
+          <p class="muted">Scalable APIs, microservices, auth and integrations.</p>
+        </div>
+        <div class="service reveal" data-reveal>
+          <strong>Mobile Apps</strong>
+          <p class="muted">Native and cross-platform mobile development.</p>
+        </div>
+        <div class="service reveal" data-reveal>
+          <strong>Design & Research</strong>
+          <p class="muted">Product design, prototyping, usability testing.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="products" class="section alt">
+      <h2 style="margin-bottom:.8rem">Products</h2>
+
+      <!-- product thumbnails replaced -->
+      <ul class="product-list">
+        <li style="display:flex;gap:1rem;align-items:center;background:var(--panel);padding:1rem;border-radius:14px;">
+          <img src="https://images.unsplash.com/photo-1581276879432-15a19d654956?auto=format&w=400" style="width:84px;height:64px;border-radius:8px;object-fit:cover;">
+          <div><h4>Enterprise CMS</h4><p class="muted">Manage content efficiently.</p></div>
+        </li>
+
+        <li style="display:flex;gap:1rem;align-items:center;background:var(--panel);padding:1rem;border-radius:14px;">
+          <img src="https://images.unsplash.com/photo-1581091012184-5af93abdbdb0?auto=format&w=400" style="width:84px;height:64px;border-radius:8px;object-fit:cover;">
+          <div><h4>Inventory System</h4><p class="muted">Track stock & billing.</p></div>
+        </li>
+
+        <li style="display:flex;gap:1rem;align-items:center;background:var(--panel);padding:1rem;border-radius:14px;">
+          <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&w=400" style="width:84px;height:64px;border-radius:8px;object-fit:cover;">
+          <div><h4>Analytics Dashboard</h4><p class="muted">Data insights & reporting.</p></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="card reveal" data-reveal>
+          <h3>Office</h3>
+          <p class="muted">contact@kvrinfotech.com<br>+91 98765 43210<br>123 Tech Park</p>
+        </div>
+
+        <div class="card reveal" data-reveal>
+          <h3>Send us a message</h3>
+          <form id="contactForm" novalidate>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+
+            <button type="submit" class="btn">Send</button>
+            <div id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container" style="margin-top:2.4rem">
+    <footer class="site-footer">
+      <div><strong>KVR INFOTECH SOLUTIONS</strong><p style="color:var(--muted)">© <span id="year"></span></p></div>
+      <div class="footer-links" style="display:flex;gap:.8rem"><a href="#" style="color:var(--muted)">Privacy</a><a href="#" style="color:var(--muted)">Terms</a></div>
+    </footer>
+  </footer>
+
+  <!-- Combined JS -->
+  <script>
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form handling (demo)
+    (function(){
+      const form = document.getElementById('contactForm');
+      const msg = document.getElementById('formMsg');
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        msg.textContent = '';
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+        if(!name || !email || !message){ msg.textContent = 'Please complete all fields.'; return; }
+        if(!/^\S+@\S+\.\S+$/.test(email)){ msg.textContent = 'Invalid email.'; return; }
+        form.reset();
+        msg.textContent = 'Thanks — demo received (no backend).';
+      });
+    })();
+
+    // Theme toggle (light / dark)
+    (function(){
+      const btn = document.getElementById('themeToggle');
+      let light = false;
+      btn.addEventListener('click', function(){
+        light = !light;
+        if(light){
+          document.documentElement.style.setProperty('--bg','#f7fafc');
+          document.documentElement.style.setProperty('--panel','rgba(2,6,23,0.03)');
+          document.documentElement.style.setProperty('--muted','#374151');
+          document.documentElement.style.setProperty('--accent-1','#2563eb');
+          document.documentElement.style.setProperty('--accent-2','#06b6d4');
+          btn.textContent = 'Dark';
+          document.body.style.color = 'var(--text-dark)';
+        } else {
+          document.documentElement.style.setProperty('--bg','#0f1724');
+          document.documentElement.style.setProperty('--panel','rgba(255,255,255,0.06)');
+          document.documentElement.style.setProperty('--muted','#9aa6b2');
+          document.documentElement.style.setProperty('--accent-1','#7c3aed');
+          document.documentElement.style.setProperty('--accent-2','#06b6d4');
+          btn.textContent = 'Light';
+          document.body.style.color = 'var(--text-light)';
+        }
+      });
+    })();
+
+    // Scroll reveal
+    (function(){
+      const revealElements = document.querySelectorAll('[data-reveal]');
+      const obs = new IntersectionObserver(entries =>{
+        entries.forEach(e =>{
+          if(e.isIntersecting){
+            e.target.classList.add('show');
+            obs.unobserve(e.target);
+          }
+        });
+      }, {threshold:0.12});
+      revealElements.forEach(el => obs.observe(el));
+    })();
+  </script>
+</body>
+</html>
